@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dnevnik dogodkov</title>
+  <meta name="description" content="Primer spletne aplikacije za predmet Spletno programiranje (AMEU, 2026/27).">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Dnevnik dogodkov</h1>
+    <p>Primer aplikacije za predmet Spletno programiranje · AMEU · 2026/27</p>
+  </header>
+
+  <main>
+    <noscript>
+      <p class="opozorilo">Brez JavaScripta Dnevnik ne deluje: obrazec ne doda dogodka in seznam ostane prazen.</p>
+    </noscript>
+
+    <section aria-labelledby="naslov-obrazec">
+      <h2 id="naslov-obrazec">Nov dogodek</h2>
+      <form id="obrazec">
+        <label for="naziv">Naziv</label>
+        <input id="naziv" name="naziv" required maxlength="80" autocomplete="off">
+
+        <label for="datum">Datum</label>
+        <input id="datum" name="datum" type="date" required>
+
+        <button type="submit">Dodaj</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="naslov-seznam">
+      <h2 id="naslov-seznam">Dogodki <span id="stevec">(0)</span></h2>
+      <ul id="seznam"></ul>
+      <p id="prazno">Ni še dogodkov. Dodajte prvega z obrazcem zgoraj.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Podatki so shranjeni samo v vašem brskalniku (localStorage). Ne vpisujte osebnih podatkov.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+/* Dnevnik dogodkov – preprost, berljiv videz brez knjižnic */
+:root {
+  --poudarek: #a6192e;
+  --ozadje: #fafafa;
+  --rob: #d9d9d9;
+  --besedilo: #1a1a1a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Ubuntu, sans-serif;
+  line-height: 1.5;
+  color: var(--besedilo);
+  background: #fff;
+}
+
+header, main, footer {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+header { border-bottom: 3px solid var(--poudarek); }
+h1 { color: var(--poudarek); margin: 0; }
+h2 { font-size: 1.2rem; }
+footer { font-size: 0.85rem; color: #555; }
+
+form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+  padding: 1rem;
+  background: var(--ozadje);
+  border: 1px solid var(--rob);
+  border-radius: 6px;
+}
+
+input, button {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid #888;
+  border-radius: 4px;
+}
+
+button {
+  background: var(--poudarek);
+  color: #fff;
+  border-color: var(--poudarek);
+  cursor: pointer;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid #1a5fb4;
+  outline-offset: 2px;
+}
+
+ul { list-style: none; padding: 0; }
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--rob);
+}
+
+li button {
+  background: #fff;
+  color: var(--poudarek);
+  font-size: 0.9rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.opozorilo {
+  padding: 0.75rem;
+  background: #fff3cd;
+  border: 1px solid #e0c36c;
+}
+
+@media (min-width: 36rem) {
+  form { grid-template-columns: 6rem 1fr; align-items: center; }
+  form button { grid-column: 2; justify-self: start; }
+}
